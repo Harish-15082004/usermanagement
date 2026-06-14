@@ -5,7 +5,11 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Predis\Client as RedisClient;
 
-$conn = new mysqli("localhost", "root", "");
+$conn = new mysqli(
+    $_ENV['MYSQL_HOST'],
+    $_ENV['MYSQL_USER'],
+    $_ENV['MYSQL_PASSWORD']
+);
 
 if ($conn->connect_error) {
     echo json_encode(["status" => "error", "message" => "Database connection failed"]);

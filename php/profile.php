@@ -11,7 +11,7 @@ $redis = new RedisClient([
     "port" => 6379
 ]);
 
-$mongo = new Client("mongodb://127.0.0.1:27017");
+$mongo = new Client($_ENV['MONGO_URI']);
 $collection = $mongo->usermanagement->profiles;
 
 $token = $_GET['token'] ?? null;
@@ -36,7 +36,11 @@ if (!$userId) {
     exit;
 }
 
-$conn = new mysqli("localhost", "root", "");
+$conn = new mysqli(
+    $_ENV['MYSQL_HOST'],
+    $_ENV['MYSQL_USER'],
+    $_ENV['MYSQL_PASSWORD']
+);
 
 if ($conn->connect_error) {
     echo json_encode(["status" => "error", "message" => "Database connection failed"]);
